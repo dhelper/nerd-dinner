@@ -1,11 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Spatial;
+using NetTopologySuite.Geometries;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using System.Data.Entity.Spatial;
+
 
 namespace NerdDinner.Models
 {
@@ -45,7 +47,7 @@ namespace NerdDinner.Models
         public string Country { get; set; }
 
         [Display(Name = "Location")]
-        public DbGeography Location { get; set; }
+        public Point Location { get; set; }
 
         public virtual ICollection<RSVP> RSVPs { get; set; }
 
@@ -78,9 +80,37 @@ namespace NerdDinner.Models
     }
     public class LocationDetail
     {
-        public DbGeography Location;
+        public Point Location;
         public int Id;
         public string Title;
         public string Address;
+    }
+
+    // Extension methods to provide compatibility with DbGeography properties
+    public static class GeometryExtensions
+    {
+        public static double Latitude(this Point point)
+        {
+            return point?.Y ?? 0;
+        }
+
+        public static double Longitude(this Point point)
+        {
+            return point?.X ?? 0;
+        }
+
+        // Helper method for converting from DbGeography to Point
+        public static Point ToPoint(double latitude, double longitude)
+        {
+            return new Point(longitude, latitude) { SRID = 4326 };
+        }
+
+        // Helper method for converting from DbGeography to Point
+        public static Point ToPoint(DbGeography dbGeography)
+        {
+            if (dbGeography == null)
+                return null;
+            return new Point(dbGeography.Longitude.Value, dbGeography.Latitude.Value) { SRID = 4326 };
+        }
     }
 }

@@ -1,9 +1,12 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Linq;
-using System.Web.Mvc;
 using NerdDinner.Helpers;
 using NerdDinner.Models;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace NerdDinner.Controllers
 {

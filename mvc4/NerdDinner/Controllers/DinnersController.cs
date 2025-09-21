@@ -1,12 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using NerdDinner.Models;
 using PagedList;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Authorization;
+
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
 
 namespace NerdDinner.Controllers
 {
@@ -33,7 +38,7 @@ namespace NerdDinner.Controllers
             Dinner dinner = db.Dinners.Find(id);
             if (dinner == null)
             {
-                return HttpNotFound();
+                return NotFound();
             }
             return View(dinner);
         }
@@ -86,7 +91,7 @@ namespace NerdDinner.Controllers
             Dinner dinner = db.Dinners.Find(id);
             if (dinner == null)
             {
-                return HttpNotFound();
+                return NotFound();
             }
             if (!dinner.IsHostedBy(User.Identity.Name))
             {
@@ -124,7 +129,7 @@ namespace NerdDinner.Controllers
             Dinner dinner = db.Dinners.Find(id);
             if (dinner == null)
             {
-                return HttpNotFound();
+                return NotFound();
             }
             if (!dinner.IsHostedBy(User.Identity.Name))
             {

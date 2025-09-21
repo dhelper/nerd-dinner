@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using System.Threading;
-using System.Web.Mvc;
-using WebMatrix.WebData;
 using NerdDinner.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Filters;
+
 
 namespace NerdDinner.Filters
 {
@@ -38,7 +40,8 @@ namespace NerdDinner.Filters
                         }
                     }
 
-                    WebSecurity.InitializeDatabaseConnection("DefaultConnection", "UserProfile", "UserId", "UserName", autoCreateTables: true);
+                    // ASP.NET Core Identity is configured in Startup.cs
+                    // This initialization is no longer needed
                 }
                 catch (Exception ex)
                 {
