@@ -1,34 +1,55 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Data.Spatial;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.SqlServer.Types;
+
 
 namespace NerdDinner
 {
-    public class DbGeographyModelBinder : DefaultModelBinder
+    public class DbGeographyModelBinder : IModelBinder
     {
-        public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
+        public Task BindModelAsync(ModelBindingContext bindingContext)
         {
-            var valueProviderResult = bindingContext.ValueProvider.GetValue(bindingContext.ModelName);
-            if (valueProviderResult != null)
+            if (bindingContext == null)
             {
-                string[] latLongStr = valueProviderResult.AttemptedValue.Split(',');
-                string point = string.Format("POINT ({0} {1})", latLongStr[1], latLongStr[0]);
-                //4326 format puts LONGITUDE first then LATITUDE
-                DbGeography result = DbGeography.FromText(point, 4326);
-                return result;
+                throw new ArgumentNullException(nameof(bindingContext));
             }
-            return null;
+
+            var valueProviderResult = bindingContext.ValueProvider.GetValue(bindingContext.ModelName);
+            if (valueProviderResult != ValueProviderResult.None)
+            {
+                bindingContext.ModelState.SetModelValue(bindingContext.ModelName, valueProviderResult);
+
+                var value = valueProviderResult.FirstValue;
+                if (!string.IsNullOrEmpty(value))
+                {
+                    string[] latLongStr = value.Split(',');
+                    string point = string.Format("POINT ({0} {1})", latLongStr[1], latLongStr[0]);
+                    //4326 format puts LONGITUDE first then LATITUDE
+                    SqlGeography result = SqlGeography.STGeomFromText(new System.Data.SqlTypes.SqlChars(point), 4326);
+                    bindingContext.Result = ModelBindingResult.Success(result);
+                    return Task.CompletedTask;
+                }
+            }
+
+            return Task.CompletedTask;
         }
     }
 
     public class EFModelBinderProvider : IModelBinderProvider
     {
-        public IModelBinder GetBinder(Type modelType)
+        public IModelBinder GetBinder(ModelBinderProviderContext context)
         {
-            if (modelType == typeof(DbGeography))
+            if (context == null)
+            {
+                throw new ArgumentNullException(nameof(context));
+            }
+
+            if (context.Metadata.ModelType == typeof(SqlGeography))
             {
                 return new DbGeographyModelBinder();
             }

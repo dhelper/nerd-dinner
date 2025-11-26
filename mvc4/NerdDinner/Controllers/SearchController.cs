@@ -1,13 +1,13 @@
-﻿using NerdDinner.Models;
+using NerdDinner.Models;
 using NerdDinner.Services;
 using System;
 using System.Collections.Generic;
-using System.Data.Spatial;
+using Microsoft.SqlServer.Types;
 using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace NerdDinner.Controllers
 {
@@ -23,7 +23,7 @@ namespace NerdDinner.Controllers
         public string Url { get; set; }
     }
 
-    public class SearchController : ApiController
+    public class SearchController : ControllerBase
     {
         private NerdDinnerContext db = new NerdDinnerContext();
 
@@ -63,7 +63,7 @@ namespace NerdDinner.Controllers
 
         protected IQueryable<JsonDinner> FindByLocation(double latitude, double longitude)
         {
-            var sourcePoint = DbGeography.FromText(string.Format("POINT ({0} {1})", longitude, latitude));
+            var sourcePoint = SqlGeography.Parse(string.Format("POINT ({0} {1})", longitude, latitude));
 
             var results =
                 db.Dinners
@@ -105,7 +105,10 @@ namespace NerdDinner.Controllers
 
         protected override void Dispose(bool disposing)
         {
-            db.Dispose();
+            if (disposing)
+            {
+                db.Dispose();
+            }
             base.Dispose(disposing);
         }
     }
