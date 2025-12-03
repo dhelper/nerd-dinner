@@ -1,13 +1,13 @@
-﻿using NerdDinner.Models;
+using NerdDinner.Models;
 using NerdDinner.Services;
 using System;
 using System.Collections.Generic;
-using System.Data.Spatial;
 using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
+using NetTopologySuite.Geometries;
 
 namespace NerdDinner.Controllers
 {
@@ -23,7 +23,9 @@ namespace NerdDinner.Controllers
         public string Url { get; set; }
     }
 
-    public class SearchController : ApiController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class SearchController : ControllerBase, IDisposable
     {
         private NerdDinnerContext db = new NerdDinnerContext();
 
@@ -63,7 +65,7 @@ namespace NerdDinner.Controllers
 
         protected IQueryable<JsonDinner> FindByLocation(double latitude, double longitude)
         {
-            var sourcePoint = DbGeography.FromText(string.Format("POINT ({0} {1})", longitude, latitude));
+            var sourcePoint = new Point(longitude, latitude) { SRID = 4326 };
 
             var results =
                 db.Dinners
@@ -94,8 +96,8 @@ namespace NerdDinner.Controllers
             {
                 DinnerID = dinner.DinnerID,
                 EventDate = dinner.EventDate,
-                Latitude = dinner.Location.Latitude.Value,
-                Longitude = dinner.Location.Longitude.Value,
+                Latitude = dinner.Location.Y,
+                Longitude = dinner.Location.X,
                 Title = dinner.Title,
                 Description = dinner.Description,
                 RSVPCount = dinner.RSVPs.Count(),
@@ -103,10 +105,9 @@ namespace NerdDinner.Controllers
             };
         }
 
-        protected override void Dispose(bool disposing)
+        public void Dispose()
         {
             db.Dispose();
-            base.Dispose(disposing);
         }
     }
 }

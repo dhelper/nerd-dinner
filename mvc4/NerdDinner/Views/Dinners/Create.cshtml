@@ -1,4 +1,4 @@
-﻿@model NerdDinner.Models.Dinner
+@model NerdDinner.Models.Dinner
 
 @{
     ViewBag.Title = "Host a Nerd Dinner";
@@ -8,7 +8,7 @@
 
 @using (Html.BeginForm())
 {
-    @Html.AntiForgeryToken() 
+    @Html.AntiForgeryToken()
     @Html.ValidationSummary(true)
 
     <fieldset>
@@ -86,7 +86,13 @@
 </div>
 
 @section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate-vsdoc.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/Scripts/jquery.validate.js"></script>
 
     <script type="text/javascript">
         //<![CDATA[
@@ -96,7 +102,7 @@
 
         function onMapLoaded() {
             $("#Address").blur(function (evt) {
-                //If it's time to look for an address, 
+                //If it's time to look for an address,
                 // clear out the Lat and Lon
                 $("#Latitude").val("0");
                 $("#Longitude").val("0");
@@ -111,11 +117,11 @@
 
             @if(Model.Location != null){
                 <text>
-                latitude = @Model.Location.Latitude;
-                longitude = @Model.Location.Longitude;
+                latitude = @Model.Location.Y;
+                longitude = @Model.Location.X;
                 </text>
             }
-                
+
             if ((latitude == 0) || (longitude == 0))
                 NerdDinner.LoadMap();
             else
@@ -125,7 +131,7 @@
         function mapLoaded() {
             NerdDinner.LoadPin(NerdDinner._map.GetCenter(), '@Model.Description', true);
             NerdDinner._map.SetZoomLevel(14);
-        } 
+        }
 
         //]]>
     </script>

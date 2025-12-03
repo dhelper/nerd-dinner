@@ -1,11 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Spatial;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using NetTopologySuite.Geometries;
+
 
 namespace NerdDinner.Models
 {
@@ -45,7 +46,19 @@ namespace NerdDinner.Models
         public string Country { get; set; }
 
         [Display(Name = "Location")]
-        public DbGeography Location { get; set; }
+        public Point Location { get; set; }
+
+        [NotMapped]
+        public double? Latitude
+        {
+            get { return Location?.Y; }
+        }
+
+        [NotMapped]
+        public double? Longitude
+        {
+            get { return Location?.X; }
+        }
 
         public virtual ICollection<RSVP> RSVPs { get; set; }
 
@@ -78,9 +91,19 @@ namespace NerdDinner.Models
     }
     public class LocationDetail
     {
-        public DbGeography Location;
+        public Point Location;
         public int Id;
         public string Title;
         public string Address;
+
+        public double? Latitude
+        {
+            get { return Location?.Y; }
+        }
+
+        public double? Longitude
+        {
+            get { return Location?.X; }
+        }
     }
 }

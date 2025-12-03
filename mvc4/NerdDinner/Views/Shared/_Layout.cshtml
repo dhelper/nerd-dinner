@@ -1,15 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <title>@ViewBag.Title</title>
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
     <meta name="viewport" content="width=device-width" />
-    @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
-    @Scripts.Render("~/bundles/jquery")
-    @Scripts.Render("~/bundles/knockout")
-    @Scripts.Render("~/bundles/yepnope")
+    <link rel="stylesheet" href="~/Content/site.css" /> @* TODO: File not found at this path. Please verify or update. *@
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.js"></script>
+    <script src="~/Scripts/knockout-2.2.1.debug.js"></script>
+<script src="~/Scripts/knockout-2.2.1.js"></script>
+    <script src="~/Scripts/yepnope.1.5.4.js"></script>
 
     <script type="text/javascript" src="http://ecn.dev.virtualearth.net/mapcontrol/mapcontrol.ashx?v=7.0"></script>
     <script type="text/javascript" src="~/Scripts/NerdDinner.js"></script>
@@ -56,7 +57,7 @@
                 Source Code at <a href="http://nerddinner.codeplex.com">http://nerddinner.codeplex.com</a>.
             Free Sample Book Chapter and code walkthrough at <a href="http://tinyurl.com/aspnetmvc">http://tinyurl.com/aspnetmvc</a>.
                 <br />
-                Version: @HttpContext.Current.Application["Version"]
+                Version: @Context.Items["Version"]
             </div>
         </div>
     </footer>

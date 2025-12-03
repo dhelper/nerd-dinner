@@ -1,4 +1,4 @@
-﻿@inherits System.Web.Mvc.WebViewPage
+@inherits Microsoft.AspNetCore.Mvc.Razor.RazorPage<string>
 @Html.DropDownList("",
     new SelectList(NerdDinner.Helpers.CountryList.Countries,
         Model))
