@@ -1,13 +1,13 @@
-﻿using NerdDinner.Models;
+using NerdDinner.Models;
 using NerdDinner.Services;
 using System;
 using System.Collections.Generic;
-using System.Data.Spatial;
+using System.Data.Entity.Spatial;
 using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace NerdDinner.Controllers
 {
@@ -23,7 +23,9 @@ namespace NerdDinner.Controllers
         public string Url { get; set; }
     }
 
-    public class SearchController : ApiController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class SearchController : ControllerBase, IDisposable
     {
         private NerdDinnerContext db = new NerdDinnerContext();
 
@@ -103,10 +105,9 @@ namespace NerdDinner.Controllers
             };
         }
 
-        protected override void Dispose(bool disposing)
+        public void Dispose()
         {
             db.Dispose();
-            base.Dispose(disposing);
         }
     }
 }

@@ -1,10 +1,10 @@
-﻿using System;
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
+using System;
 using System.Threading;
-using System.Web.Mvc;
-using WebMatrix.WebData;
 using NerdDinner.Models;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Mvc.Filters;
+
 
 namespace NerdDinner.Filters
 {
@@ -17,7 +17,10 @@ namespace NerdDinner.Filters
 
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
-            // Ensure ASP.NET Simple Membership is initialized only once per app start
+            // Note: ASP.NET Simple Membership has been replaced by ASP.NET Core Identity.
+            // This initialization logic should be migrated to use ASP.NET Core Identity
+// and configured in Program.cs or Startup.cs instead of using an action filter.
+            // For now, this is a no-op to maintain compatibility during migration.
             LazyInitializer.EnsureInitialized(ref _initializer, ref _isInitialized, ref _initializerLock);
         }
 
@@ -25,25 +28,9 @@ namespace NerdDinner.Filters
         {
             public SimpleMembershipInitializer()
             {
-                Database.SetInitializer<UsersContext>(null);
-
-                try
-                {
-                    using (var context = new UsersContext())
-                    {
-                        if (!context.Database.Exists())
-                        {
-                            // Create the SimpleMembership database without Entity Framework migration schema
-                            ((IObjectContextAdapter)context).ObjectContext.CreateDatabase();
-                        }
-                    }
-
-                    WebSecurity.InitializeDatabaseConnection("DefaultConnection", "UserProfile", "UserId", "UserName", autoCreateTables: true);
-                }
-                catch (Exception ex)
-                {
-                    throw new InvalidOperationException("The ASP.NET Simple Membership database could not be initialized. For more information, please see http://go.microsoft.com/fwlink/?LinkId=256588", ex);
-                }
+                // TODO: Migrate to ASP.NET Core Identity configuration
+                // The legacy SimpleMembership initialization has been removed as it's not compatible with .NET 8.0
+                // Configure ASP.NET Core Identity in Program.cs with services.AddIdentity<TUser, TRole>()
             }
         }
     }

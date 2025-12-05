@@ -1,34 +1,41 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Data.Spatial;
+using Microsoft.SqlServer.Types;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.Threading.Tasks;
+
 
 namespace NerdDinner
 {
-    public class DbGeographyModelBinder : DefaultModelBinder
+    public class DbGeographyModelBinder : IModelBinder
     {
-        public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
+        public Task BindModelAsync(ModelBindingContext bindingContext)
         {
             var valueProviderResult = bindingContext.ValueProvider.GetValue(bindingContext.ModelName);
-            if (valueProviderResult != null)
+            if (valueProviderResult != ValueProviderResult.None)
             {
-                string[] latLongStr = valueProviderResult.AttemptedValue.Split(',');
+                string[] latLongStr = valueProviderResult.FirstValue.Split(',');
                 string point = string.Format("POINT ({0} {1})", latLongStr[1], latLongStr[0]);
                 //4326 format puts LONGITUDE first then LATITUDE
-                DbGeography result = DbGeography.FromText(point, 4326);
-                return result;
+                SqlGeography result = SqlGeography.STGeomFromText(new System.Data.SqlTypes.SqlChars(point), 4326);
+                bindingContext.Result = ModelBindingResult.Success(result);
             }
-            return null;
+            else
+            {
+                bindingContext.Result = ModelBindingResult.Failed();
+            }
+            return Task.CompletedTask;
         }
     }
 
     public class EFModelBinderProvider : IModelBinderProvider
     {
-        public IModelBinder GetBinder(Type modelType)
+        public IModelBinder GetBinder(ModelBinderProviderContext context)
         {
-            if (modelType == typeof(DbGeography))
+            if (context.Metadata.ModelType == typeof(SqlGeography))
             {
                 return new DbGeographyModelBinder();
             }

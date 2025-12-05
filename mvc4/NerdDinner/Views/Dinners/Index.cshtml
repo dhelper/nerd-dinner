@@ -1,4 +1,4 @@
-﻿@model PagedList.IPagedList<NerdDinner.Models.Dinner>
+@model PagedList.Core.IPagedList<NerdDinner.Models.Dinner>
 @{
     ViewBag.Title = "Upcoming Nerd Dinners";
 }
@@ -8,7 +8,7 @@
     <a rel='feedurl' href='/Dinners/WebSliceUpcoming' style='display: none;'></a>
     <ul class="upcomingdinners">
         @foreach (var dinner in Model)
-        {        
+        {
             <li>
                 @Html.ActionLink(dinner.Title, "Details", new { id = dinner.DinnerID })
                 on <strong>@dinner.EventDate.ToString("yyyy-MMM-dd")

@@ -1,0 +1,19 @@
+
+@model ICollection<Microsoft.AspNetCore.Authentication.AuthenticationScheme>
+
+@if (Model != null && Model.Count > 0)
+{
+    using (Html.BeginForm("ExternalLogin", "Account", new { ReturnUrl = ViewBag.ReturnUrl }))
+    {
+        @Html.AntiForgeryToken()
+        <fieldset id="socialLoginList">
+            <legend>Log in using another service</legend>
+            <p>
+                @foreach (Microsoft.AspNetCore.Authentication.AuthenticationScheme client in Model)
+                {
+<button type="submit" name="provider" value="@client.Name" title="Log in using your @client.DisplayName account">@client.DisplayName</button>
+                }
+            </p>
+        </fieldset>
+    }
+}
