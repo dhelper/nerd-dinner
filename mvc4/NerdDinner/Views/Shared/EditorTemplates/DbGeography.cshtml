@@ -1,6 +1,6 @@
-﻿@model System.Data.Spatial.DbGeography
+@model System.Data.Entity.Spatial.DbGeography
 @if (Model != null) {
   @Html.Hidden("", Model.Latitude + "," + Model.Longitude, new { @class = "editor-for-dbgeography" })
 } else {
-  @Html.Hidden("", "", new { @class = "editor-for-dbgeography" }) 
+  @Html.Hidden("", "", new { @class = "editor-for-dbgeography" })
 }
